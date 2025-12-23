@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Shop Pro - Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">E-Shop Pro Admin</div>
+            <ul class="nav-links">
+                <li><a href="index.html">View Store</a></li>
+                <li><a href="index.html" onclick="localStorage.removeItem('cart');">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="admin-header">
+            <h1>Product Management</h1>
+        </div>
+
+        <div class="form-container" style="max-width: 100%; margin: 0 0 3rem 0;">
+            <h3 style="margin-bottom: 1rem;">Add New Product</h3>
+            <form id="add-product-form" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="p-name">Product Name</label>
+                    <input type="text" id="p-name" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="p-price">Price</label>
+                    <input type="number" id="p-price" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="p-category">Category</label>
+                    <input type="text" id="p-category" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="p-image">Image URL</label>
+                    <input type="text" id="p-image" placeholder="https://..." required>
+                </div>
+                <div class="form-group" style="grid-column: 1 / -1; margin-bottom: 0;">
+                    <label for="p-desc">Description</label>
+                    <textarea id="p-desc" rows="2" required></textarea>
+                </div>
+                <div style="grid-column: 1 / -1;">
+                    <button type="submit" class="btn">Add Product</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="admin-products">
+            <h3 style="margin-bottom: 1rem;">Existing Products</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Category</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-products-table">
+                    <!-- Product list will be loaded here by script.js -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
